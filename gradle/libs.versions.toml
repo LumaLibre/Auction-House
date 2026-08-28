@@ -23,8 +23,8 @@ org-projectlombok-lombok = "1.18.30"
 org-slf4j-slf4j-api = "1.7.25"
 org-slf4j-slf4j-nop = "1.7.25"
 io-papermc-paper = "1.21.5-R0.1-SNAPSHOT"
-su-nightexpress-coinsengine-coinsengine = "2.7.0"
-su-nightexpress-nightcore-main = "2.14.0"
+su-nightexpress-coinsengine-coinsengine = "2.8.0"
+su-nightexpress-nightcore-main = "2.16.4"
 org-apache-commons = "3.17.0"
 com-mojang-authlib = "3.13.56"
 
@@ -50,7 +50,7 @@ org-projectlombok-lombok = { module = "org.projectlombok:lombok", version.ref = 
 org-slf4j-slf4j-api = { module = "org.slf4j:slf4j-api", version.ref = "org-slf4j-slf4j-api" }
 org-slf4j-slf4j-nop = { module = "org.slf4j:slf4j-nop", version.ref = "org-slf4j-slf4j-nop" }
 io-papermc-paper = { module = "io.papermc.paper:paper-api", version.ref = "io-papermc-paper" }
-su-nightexpress-coinsengine-coinsengine = { module = "su.nightexpress.coinsengine:CoinsEngine", version.ref = "su-nightexpress-coinsengine-coinsengine" }
+su-nightexpress-coinsengine-coinsengine = { module = "su.nightexpress.excellenteconomy:ExcellentEconomy", version.ref = "su-nightexpress-coinsengine-coinsengine" }
 su-nightexpress-nightcore-main = { module = "su.nightexpress.nightcore:main", version.ref = "su-nightexpress-nightcore-main" }
 org-apache-commons = { module = "org.apache.commons:commons-lang3", version.ref = "org-apache-commons" }
 com-mojang-authlib = { module = "com.mojang:authlib", version.ref = "com-mojang-authlib" }
