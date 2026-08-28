@@ -26,13 +26,13 @@ import ca.tweetzy.auctionhouse.auction.enums.AuctionSaleType;
 import ca.tweetzy.auctionhouse.auction.enums.AuctionSortType;
 import ca.tweetzy.auctionhouse.guis.AuctionPagedGUI;
 import ca.tweetzy.auctionhouse.guis.core.GUIAuctionHouse;
+import ca.tweetzy.auctionhouse.helpers.ComponentItem;
 import ca.tweetzy.auctionhouse.helpers.SlotHelper;
 import ca.tweetzy.auctionhouse.model.MaterialCategorizer;
 import ca.tweetzy.auctionhouse.settings.Settings;
 import ca.tweetzy.auctionhouse.transaction.Transaction;
 import ca.tweetzy.auctionhouse.transaction.TransactionViewFilter;
 import ca.tweetzy.flight.gui.events.GuiClickEvent;
-import ca.tweetzy.flight.utils.QuickItem;
 import ca.tweetzy.flight.utils.Replacer;
 import org.bukkit.Bukkit;
 import org.bukkit.OfflinePlayer;
@@ -184,7 +184,7 @@ public class GUITransactionList extends AuctionPagedGUI<Transaction> {
 			}
 		});
 
-		setButton(Settings.GUI_TRANSACTIONS_ITEMS_FILTER_SLOT.getInt(), QuickItem
+		setButton(Settings.GUI_TRANSACTIONS_ITEMS_FILTER_SLOT.getInt(), ComponentItem
 				.of(Settings.GUI_TRANSACTIONS_ITEMS_FILTER_ITEM.getString())
 				.name(Settings.GUI_TRANSACTIONS_ITEMS_FILTER_NAME.getString())
 				.lore(this.player, Replacer.replaceVariables(Settings.GUI_TRANSACTIONS_ITEMS_FILTER_LORE.getStringList(),
@@ -234,7 +234,7 @@ public class GUITransactionList extends AuctionPagedGUI<Transaction> {
 		final OfflinePlayer seller = Bukkit.getOfflinePlayer(transaction.getSeller());
 		final String SERVER_LISTING_NAME = AuctionHouse.getInstance().getLocale().getMessage("general.server listing").getMessage();
 
-		return QuickItem
+		return ComponentItem
 				.of(item)
 				.name(Replacer.replaceVariables(Settings.GUI_TRANSACTIONS_ITEM_TRANSACTION_NAME.getString(), "item_name", AuctionAPI.getInstance().getItemName(item), "transaction_id", transaction.getId().toString()))
 				.lore(this.player, Replacer.replaceVariables(Settings.GUI_TRANSACTIONS_ITEM_TRANSACTION_LORE.getStringList(),

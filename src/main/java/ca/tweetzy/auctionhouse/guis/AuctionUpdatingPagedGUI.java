@@ -19,6 +19,7 @@
 package ca.tweetzy.auctionhouse.guis;
 
 import ca.tweetzy.auctionhouse.AuctionHouse;
+import ca.tweetzy.auctionhouse.helpers.ComponentItem;
 import ca.tweetzy.auctionhouse.managers.SoundManager;
 import ca.tweetzy.auctionhouse.settings.Settings;
 import ca.tweetzy.flight.comp.enums.CompSound;
@@ -27,7 +28,6 @@ import ca.tweetzy.flight.gui.Gui;
 import ca.tweetzy.flight.gui.events.GuiClickEvent;
 import ca.tweetzy.flight.gui.template.BaseGUI;
 import ca.tweetzy.flight.hooks.PlaceholderAPIHook;
-import ca.tweetzy.flight.utils.QuickItem;
 import lombok.Getter;
 import lombok.NonNull;
 import org.bukkit.entity.Player;
@@ -248,7 +248,7 @@ public abstract class AuctionUpdatingPagedGUI<T> extends BaseGUI {
 
 	@Override
 	protected ItemStack getBackButton() {
-		return QuickItem
+		return ComponentItem
 				.of(Settings.GUI_BACK_BTN_ITEM.getString())
 				.name(Settings.GUI_BACK_BTN_NAME.getString())
 				.lore(this.player, Settings.GUI_BACK_BTN_LORE.getStringList())
@@ -257,7 +257,7 @@ public abstract class AuctionUpdatingPagedGUI<T> extends BaseGUI {
 
 	@Override
 	protected ItemStack getExitButton() {
-		return QuickItem
+		return ComponentItem
 				.of(Settings.GUI_CLOSE_BTN_ITEM.getString())
 				.name(Settings.GUI_CLOSE_BTN_NAME.getString())
 				.lore(this.player, Settings.GUI_CLOSE_BTN_LORE.getStringList())
@@ -266,7 +266,7 @@ public abstract class AuctionUpdatingPagedGUI<T> extends BaseGUI {
 
 	@Override
 	protected ItemStack getPreviousButton() {
-		return QuickItem
+		return ComponentItem
 				.of(Settings.GUI_PREV_PAGE_BTN_ITEM.getString())
 				.name(Settings.GUI_PREV_PAGE_BTN_NAME.getString())
 				.lore(this.player, Settings.GUI_PREV_PAGE_BTN_LORE.getStringList())
@@ -275,7 +275,7 @@ public abstract class AuctionUpdatingPagedGUI<T> extends BaseGUI {
 
 	@Override
 	protected ItemStack getNextButton() {
-		return QuickItem
+		return ComponentItem
 				.of(Settings.GUI_NEXT_PAGE_BTN_ITEM.getString())
 				.name(Settings.GUI_NEXT_PAGE_BTN_NAME.getString())
 				.lore(this.player, Settings.GUI_NEXT_PAGE_BTN_LORE.getStringList())
@@ -283,7 +283,7 @@ public abstract class AuctionUpdatingPagedGUI<T> extends BaseGUI {
 	}
 
 	protected ItemStack getRefreshButton() {
-		return QuickItem
+		return ComponentItem
 				.of(Settings.GUI_REFRESH_BTN_ITEM.getString())
 				.name(Settings.GUI_REFRESH_BTN_NAME.getString())
 				.lore(Settings.GUI_REFRESH_BTN_LORE.getStringList())
@@ -291,7 +291,7 @@ public abstract class AuctionUpdatingPagedGUI<T> extends BaseGUI {
 	}
 
 	private void applyDefaults() {
-		setDefaultItem(QuickItem.bg(QuickItem.of(Settings.GUI_FILLER.getString()).make()));
+		setDefaultItem(ComponentItem.bg(ComponentItem.of(Settings.GUI_FILLER.getString()).make()));
 		setNavigateSound(CompSound.matchCompSound(Settings.SOUNDS_NAVIGATE_GUI_PAGES.getString()).orElse(CompSound.ENTITY_BAT_TAKEOFF));
 		setDefaultSound(CompSound.matchCompSound(Settings.SOUNDS_GUI_CLICK.getString()).orElse(CompSound.UI_BUTTON_CLICK));
 	}

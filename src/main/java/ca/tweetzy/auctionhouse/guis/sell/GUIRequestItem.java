@@ -26,9 +26,9 @@ import ca.tweetzy.auctionhouse.auction.enums.AuctionSaleType;
 import ca.tweetzy.auctionhouse.guis.AuctionBaseGUI;
 import ca.tweetzy.auctionhouse.guis.core.GUIAuctionHouse;
 import ca.tweetzy.auctionhouse.helpers.AuctionCreator;
+import ca.tweetzy.auctionhouse.helpers.ComponentItem;
 import ca.tweetzy.auctionhouse.settings.Settings;
 import ca.tweetzy.flight.utils.MathUtil;
-import ca.tweetzy.flight.utils.QuickItem;
 import ca.tweetzy.flight.utils.Replacer;
 import ca.tweetzy.flight.utils.input.TitleInput;
 import lombok.NonNull;
@@ -57,7 +57,7 @@ public final class GUIRequestItem extends AuctionBaseGUI {
 		applyBackExit();
 		setItem(1, 4, this.itemRequested);
 
-		setButton(3, 2, QuickItem
+		setButton(3, 2, ComponentItem
 				.of(Settings.GUI_REQUEST_ITEMS_AMT_ITEM.getString())
 				.name(Settings.GUI_REQUEST_ITEMS_AMT_NAME.getString())
 				.lore(this.player, Replacer.replaceVariables(Settings.GUI_REQUEST_ITEMS_AMT_LORE.getStringList(), "request_amount", amount))
@@ -103,7 +103,7 @@ public final class GUIRequestItem extends AuctionBaseGUI {
 			};
 		});
 
-		setButton(3, 6, QuickItem
+		setButton(3, 6, ComponentItem
 				.of(Settings.GUI_REQUEST_ITEMS_PRICE_ITEM.getString())
 				.name(Settings.GUI_REQUEST_ITEMS_PRICE_NAME.getString())
 				.lore(this.player, Replacer.replaceVariables(Settings.GUI_REQUEST_ITEMS_PRICE_LORE.getStringList(), "request_price", AuctionHouse.getAPI().getNumberAsCurrency(price, false)))
@@ -161,7 +161,7 @@ public final class GUIRequestItem extends AuctionBaseGUI {
 		});
 
 
-		setButton(getRows() - 1, 4, QuickItem
+		setButton(getRows() - 1, 4, ComponentItem
 				.of(Settings.GUI_REQUEST_ITEMS_REQUEST_ITEM.getString())
 				.name(Settings.GUI_REQUEST_ITEMS_REQUEST_NAME.getString())
 				.lore(this.player, Settings.GUI_REQUEST_ITEMS_REQUEST_LORE.getStringList())

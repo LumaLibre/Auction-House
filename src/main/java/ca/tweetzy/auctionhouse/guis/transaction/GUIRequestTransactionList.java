@@ -24,9 +24,9 @@ import ca.tweetzy.auctionhouse.auction.AuctionPlayer;
 import ca.tweetzy.auctionhouse.auction.enums.AuctionSortType;
 import ca.tweetzy.auctionhouse.guis.AuctionPagedGUI;
 import ca.tweetzy.auctionhouse.guis.core.GUIAuctionHouse;
+import ca.tweetzy.auctionhouse.helpers.ComponentItem;
 import ca.tweetzy.auctionhouse.settings.Settings;
 import ca.tweetzy.flight.gui.events.GuiClickEvent;
-import ca.tweetzy.flight.utils.QuickItem;
 import ca.tweetzy.flight.utils.Replacer;
 import ca.tweetzy.flight.utils.TimeUtil;
 import org.bukkit.entity.Player;
@@ -109,7 +109,7 @@ public class GUIRequestTransactionList extends AuctionPagedGUI<RequestTransactio
 			}
 		});
 
-		setButton(Settings.GUI_REQUEST_TRANSACTIONS_ITEMS_FILTER_SLOT.getInt(), QuickItem
+		setButton(Settings.GUI_REQUEST_TRANSACTIONS_ITEMS_FILTER_SLOT.getInt(), ComponentItem
 				.of(Settings.GUI_REQUEST_TRANSACTIONS_ITEMS_FILTER_ITEM.getString())
 				.name(Settings.GUI_REQUEST_TRANSACTIONS_ITEMS_FILTER_NAME.getString())
 				.lore(this.player, Replacer.replaceVariables(Settings.GUI_REQUEST_TRANSACTIONS_ITEMS_FILTER_LORE.getStringList(),
@@ -130,7 +130,7 @@ public class GUIRequestTransactionList extends AuctionPagedGUI<RequestTransactio
 		});
 
 		if (this.player.hasPermission("auctionhouse.transactions.viewall")) {
-			setButton(Settings.GUI_REQUEST_TRANSACTIONS_ITEMS_ALL_SLOT.getInt(), QuickItem
+			setButton(Settings.GUI_REQUEST_TRANSACTIONS_ITEMS_ALL_SLOT.getInt(), ComponentItem
 					.of(this.showAll ? Settings.GUI_REQUEST_TRANSACTIONS_ITEMS_ALL_ITEM_ON.getString() : Settings.GUI_REQUEST_TRANSACTIONS_ITEMS_ALL_ITEM.getString())
 					.name(Settings.GUI_REQUEST_TRANSACTIONS_ITEMS_ALL_NAME.getString())
 					.lore(Settings.GUI_REQUEST_TRANSACTIONS_ITEMS_ALL_LORE.getStringList()).make(), click -> {
@@ -144,7 +144,7 @@ public class GUIRequestTransactionList extends AuctionPagedGUI<RequestTransactio
 	protected ItemStack makeDisplayItem(RequestTransaction transaction) {
 		final ItemStack item = transaction.getRequestedItem().clone();
 
-		return QuickItem
+		return ComponentItem
 				.of(item)
 				.lore(this.player, Replacer.replaceVariables(Settings.GUI_REQUEST_TRANSACTIONS_ITEM_TRANSACTION_LORE.getStringList(),
 						"transaction_id", transaction.getId().toString(),

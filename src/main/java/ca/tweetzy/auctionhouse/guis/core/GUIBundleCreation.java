@@ -27,11 +27,11 @@ import ca.tweetzy.auctionhouse.guis.AuctionBaseGUI;
 import ca.tweetzy.auctionhouse.guis.confirmation.GUIListingConfirm;
 import ca.tweetzy.auctionhouse.helpers.AuctionCreator;
 import ca.tweetzy.auctionhouse.helpers.BundleUtil;
+import ca.tweetzy.auctionhouse.helpers.ComponentItem;
 import ca.tweetzy.auctionhouse.model.MaterialCategorizer;
 import ca.tweetzy.auctionhouse.settings.Settings;
 import ca.tweetzy.core.utils.PlayerUtils;
 import ca.tweetzy.flight.comp.enums.CompMaterial;
-import ca.tweetzy.flight.utils.QuickItem;
 import org.bukkit.event.inventory.ClickType;
 import org.bukkit.inventory.ItemStack;
 
@@ -91,7 +91,7 @@ public final class GUIBundleCreation extends AuctionBaseGUI {
 	@Override
 	protected void draw() {
 
-		setButton(getRows() - 1, 4, QuickItem
+		setButton(getRows() - 1, 4, ComponentItem
 				.of(Settings.GUI_CREATE_BUNDLE_CONFIRM_ITEM.getString())
 				.name(Settings.GUI_CREATE_BUNDLE_CONFIRM_NAME.getString())
 				.lore(this.player, Settings.GUI_CREATE_BUNDLE_CONFIRM_LORE.getStringList())

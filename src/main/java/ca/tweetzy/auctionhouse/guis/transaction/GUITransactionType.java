@@ -22,10 +22,10 @@ import ca.tweetzy.auctionhouse.AuctionHouse;
 import ca.tweetzy.auctionhouse.api.AuctionAPI;
 import ca.tweetzy.auctionhouse.guis.AuctionBaseGUI;
 import ca.tweetzy.auctionhouse.guis.core.GUIAuctionHouse;
+import ca.tweetzy.auctionhouse.helpers.ComponentItem;
 import ca.tweetzy.auctionhouse.settings.Settings;
 import ca.tweetzy.auctionhouse.transaction.Transaction;
 import ca.tweetzy.flight.utils.MathUtil;
-import ca.tweetzy.flight.utils.QuickItem;
 import ca.tweetzy.flight.utils.input.TitleInput;
 import org.bukkit.ChatColor;
 import org.bukkit.entity.Player;
@@ -45,7 +45,7 @@ public final class GUITransactionType extends AuctionBaseGUI {
 
 	public GUITransactionType(Player player) {
 		super(new GUIAuctionHouse(AuctionHouse.getInstance().getAuctionPlayerManager().getPlayer(player.getUniqueId())), player, Settings.GUI_TRANSACTIONS_TYPE_TITLE.getString(), 4);
-		setDefaultItem(QuickItem.bg(QuickItem.of(Settings.GUI_TRANSACTIONS_TYPE_BG_ITEM.getString()).make()));
+		setDefaultItem(ComponentItem.bg(ComponentItem.of(Settings.GUI_TRANSACTIONS_TYPE_BG_ITEM.getString()).make()));
 		draw();
 	}
 
@@ -55,7 +55,7 @@ public final class GUITransactionType extends AuctionBaseGUI {
 
 		final AuctionHouse instance = AuctionHouse.getInstance();
 
-		setButton(11, QuickItem
+		setButton(11, ComponentItem
 				.of(Settings.GUI_TRANSACTIONS_TYPE_ITEMS_ALL_TRANSACTIONS_ITEM.getString())
 				.name(Settings.GUI_TRANSACTIONS_TYPE_ITEMS_ALL_TRANSACTIONS_NAME.getString())
 				.lore(this.player, Settings.GUI_TRANSACTIONS_TYPE_ITEMS_ALL_TRANSACTIONS_LORE.getStringList())
@@ -69,13 +69,13 @@ public final class GUITransactionType extends AuctionBaseGUI {
 			e.manager.showGUI(e.player, new GUITransactionList(e.player, true));
 		});
 
-		setButton(13, QuickItem
+		setButton(13, ComponentItem
 				.of(Settings.GUI_TRANSACTIONS_TYPE_ITEMS_SELF_TRANSACTIONS_ITEM.getString())
 				.name(Settings.GUI_TRANSACTIONS_TYPE_ITEMS_SELF_TRANSACTIONS_NAME.getString())
 				.lore(this.player, Settings.GUI_TRANSACTIONS_TYPE_ITEMS_SELF_TRANSACTIONS_LORE.getStringList())
 				.make(), e -> e.manager.showGUI(e.player, new GUITransactionList(e.player, false)));
 
-		setButton(15, QuickItem
+		setButton(15, ComponentItem
 				.of(Settings.GUI_TRANSACTIONS_TYPE_ITEMS_REQUEST_TRANSACTIONS_ITEM.getString())
 				.name(Settings.GUI_TRANSACTIONS_TYPE_ITEMS_REQUEST_TRANSACTIONS_NAME.getString())
 				.lore(this.player, Settings.GUI_TRANSACTIONS_TYPE_ITEMS_REQUEST_TRANSACTIONS_LORE.getStringList())
@@ -83,7 +83,7 @@ public final class GUITransactionType extends AuctionBaseGUI {
 
 		if (player.isOp() || player.hasPermission("auctionhouse.admin")) {
 
-			setButton(3, 8, QuickItem
+			setButton(3, 8, ComponentItem
 					.of(Settings.GUI_TRANSACTIONS_TYPE_ITEMS_DELETE_ITEM.getString())
 					.name(Settings.GUI_TRANSACTIONS_TYPE_ITEMS_DELETE_NAME.getString())
 					.lore(this.player, Settings.GUI_TRANSACTIONS_TYPE_ITEMS_DELETE_LORE.getStringList())

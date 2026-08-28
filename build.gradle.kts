@@ -14,6 +14,7 @@ plugins {
 }
 
 repositories {
+    mavenCentral()
     mavenLocal()
     maven {
         url = uri("https://repo.techscode.com/repository/techscode-apis/")
@@ -60,7 +61,7 @@ repositories {
     }
 
     maven {
-        url = uri("https://papermc.io/repo/repository/maven-public/")
+        url = uri("https://repo.papermc.io/repository/maven-public/")
     }
 
     maven {
@@ -113,6 +114,9 @@ dependencies {
     api(libs.ca.tweetzy.tweetycore) {
         isTransitive = false
     }
+    api(libs.org.apache.commons) {
+        isTransitive = false
+    }
     compileOnly(libs.ca.tweetzy.funds)
     compileOnly(libs.su.nightexpress.coinsengine.coinsengine) {
         isTransitive = false
@@ -125,21 +129,26 @@ dependencies {
     compileOnly(libs.org.slf4j.slf4j.nop)
     compileOnly(libs.com.google.code.gson.gson)
     compileOnly(libs.su.nightexpress.nightcore.main)
-    compileOnly(libs.org.spigotmc.spigot)
-    compileOnly(libs.com.github.milkbowl.vaultapi)
+    compileOnly(libs.io.papermc.paper)
+    compileOnly(libs.com.github.milkbowl.vaultapi) {
+        isTransitive = false
+    }
     compileOnly(libs.com.willfp.ecobits)
     compileOnly(libs.com.willfp.ecoitems)
     compileOnly(libs.org.black.ixx.playerpoints)
-    compileOnly(libs.net.essentialsx.essentialsx)
+    compileOnly(libs.net.essentialsx.essentialsx) {
+        isTransitive = false
+    }
     compileOnly(libs.org.projectlombok.lombok)
     compileOnly(libs.me.clip.placeholderapi)
     compileOnly(libs.me.techscode.ultraeconomyapi)
     compileOnly(libs.com.acrobot.chestshop.chestshop)
     compileOnly(libs.org.geysermc.floodgate.api)
+    compileOnly(libs.com.mojang.authlib)
 }
 
 group = "ca.tweetzy.auctionhouse"
-version = "2.161.0"
+version = "2.162.0"
 description = "AuctionHouse"
 java.sourceCompatibility = JavaVersion.VERSION_25
 

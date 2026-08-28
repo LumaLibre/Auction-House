@@ -6,10 +6,10 @@ import ca.tweetzy.auctionhouse.auction.AuctionPlayer;
 import ca.tweetzy.auctionhouse.auction.AuctionedItem;
 import ca.tweetzy.auctionhouse.auction.enums.AuctionStackType;
 import ca.tweetzy.auctionhouse.guis.AuctionUpdatingPagedGUI;
+import ca.tweetzy.auctionhouse.helpers.ComponentItem;
 import ca.tweetzy.auctionhouse.settings.Settings;
 import ca.tweetzy.flight.gui.Gui;
 import ca.tweetzy.flight.gui.events.GuiClickEvent;
-import ca.tweetzy.flight.utils.QuickItem;
 import lombok.NonNull;
 import org.bukkit.Bukkit;
 import org.bukkit.inventory.ItemStack;
@@ -52,7 +52,7 @@ public final class GUICart extends AuctionUpdatingPagedGUI<AuctionedItem> {
 		}
 
 		// checkout button
-		setButton(Settings.GUI_CART_ITEMS_CHECKOUT_SLOT.getInt(), QuickItem
+		setButton(Settings.GUI_CART_ITEMS_CHECKOUT_SLOT.getInt(), ComponentItem
 				.of(Settings.GUI_CART_ITEMS_CHECKOUT_ITEM.getString())
 				.name(Settings.GUI_CART_ITEMS_CHECKOUT_NAME.getString())
 				.lore(Settings.GUI_CART_ITEMS_CHECKOUT_LORE.getStringList())

@@ -2,6 +2,7 @@ package ca.tweetzy.auctionhouse.guis.selector;
 
 import ca.tweetzy.auctionhouse.AuctionHouse;
 import ca.tweetzy.auctionhouse.guis.AuctionPagedGUI;
+import ca.tweetzy.auctionhouse.helpers.ComponentItem;
 import ca.tweetzy.auctionhouse.settings.Settings;
 import ca.tweetzy.flight.comp.enums.CompMaterial;
 import ca.tweetzy.flight.gui.Gui;
@@ -11,7 +12,6 @@ import ca.tweetzy.flight.gui.helper.InventorySafeMaterials;
 import ca.tweetzy.flight.utils.ChatUtil;
 import ca.tweetzy.flight.utils.Common;
 import ca.tweetzy.flight.utils.Filterer;
-import ca.tweetzy.flight.utils.QuickItem;
 import ca.tweetzy.flight.utils.input.TitleInput;
 import lombok.NonNull;
 import org.bukkit.entity.Player;
@@ -88,21 +88,21 @@ public final class GUIMaterialPicker extends AuctionPagedGUI<ItemStack> {
 		if (item == null) {
 			return new ItemStack(CompMaterial.AIR.get());
 		}
-		return QuickItem.of(item)
+		return ComponentItem.of(item)
 				.name("&e&l" + ChatUtil.capitalizeFully(item.getType()))
 				.lore(this.player, Settings.GUI_MATERIAL_PICKER_ITEMS_MATERIAL_LORE.getStringList())
 				.make();
 	}
 
 	protected ItemStack buildSearchButton() {
-		return QuickItem.of(CompMaterial.OAK_SIGN)
+		return ComponentItem.of(CompMaterial.OAK_SIGN)
 				.name(Settings.GUI_MATERIAL_PICKER_ITEMS_SEARCH_NAME.getString())
 				.lore(this.player, Settings.GUI_MATERIAL_PICKER_ITEMS_SEARCH_LORE.getStringList())
 				.make();
 	}
 
 	protected ItemStack buildResetButton() {
-		return QuickItem
+		return ComponentItem
 				.of(CompMaterial.LAVA_BUCKET)
 				.name(Settings.GUI_MATERIAL_PICKER_ITEMS_RESET_NAME.getString())
 				.lore(this.player, Settings.GUI_MATERIAL_PICKER_ITEMS_RESET_LORE.getStringList())

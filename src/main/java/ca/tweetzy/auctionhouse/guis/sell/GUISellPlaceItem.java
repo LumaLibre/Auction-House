@@ -24,11 +24,11 @@ import ca.tweetzy.auctionhouse.auction.AuctionPlayer;
 import ca.tweetzy.auctionhouse.auction.ListingType;
 import ca.tweetzy.auctionhouse.auction.enums.AuctionSaleType;
 import ca.tweetzy.auctionhouse.guis.AuctionBaseGUI;
+import ca.tweetzy.auctionhouse.helpers.ComponentItem;
 import ca.tweetzy.auctionhouse.settings.Settings;
 import ca.tweetzy.core.utils.PlayerUtils;
 import ca.tweetzy.flight.comp.enums.CompMaterial;
 import ca.tweetzy.flight.gui.events.GuiClickEvent;
-import ca.tweetzy.flight.utils.QuickItem;
 import lombok.NonNull;
 import org.bukkit.Material;
 import org.bukkit.event.inventory.ClickType;
@@ -53,7 +53,7 @@ public final class GUISellPlaceItem extends AuctionBaseGUI {
 		this.auctionPlayer = auctionPlayer;
 		this.viewMode = viewMode;
 		this.listingType = listingType;
-		setDefaultItem(QuickItem.bg(QuickItem.of(Settings.GUI_SELL_PLACE_ITEM_BG_ITEM.getString()).make()));
+		setDefaultItem(ComponentItem.bg(ComponentItem.of(Settings.GUI_SELL_PLACE_ITEM_BG_ITEM.getString()).make()));
 		setAcceptsItems(true);
 
 		if (viewMode == ViewMode.SINGLE_ITEM) {
@@ -98,7 +98,7 @@ public final class GUISellPlaceItem extends AuctionBaseGUI {
 			}
 		});
 
-		setButton(getRows() - 1, 4, QuickItem
+		setButton(getRows() - 1, 4, ComponentItem
 				.of(Settings.GUI_SELL_PLACE_ITEM_ITEMS_CONTINUE_ITEM.getString())
 				.name(Settings.GUI_SELL_PLACE_ITEM_ITEMS_CONTINUE_NAME.getString())
 				.lore(this.player, Settings.GUI_SELL_PLACE_ITEM_ITEMS_CONTINUE_LORE.getStringList())
@@ -163,7 +163,7 @@ public final class GUISellPlaceItem extends AuctionBaseGUI {
 		});
 
 		if (Settings.ALLOW_ITEM_BUNDLES.getBoolean()) {
-			setButton(getRows() - 1, 8, QuickItem
+			setButton(getRows() - 1, 8, ComponentItem
 					.of(this.viewMode == ViewMode.SINGLE_ITEM ? Settings.GUI_SELL_PLACE_ITEM_ITEMS_SINGLE_ITEM.getString() : Settings.GUI_SELL_PLACE_ITEM_ITEMS_BUNDLE_ITEM.getString())
 					.name(this.viewMode == ViewMode.SINGLE_ITEM ? Settings.GUI_SELL_PLACE_ITEM_ITEMS_SINGLE_NAME.getString() : Settings.GUI_SELL_PLACE_ITEM_ITEMS_BUNDLE_NAME.getString())
 					.lore(this.player, this.viewMode == ViewMode.SINGLE_ITEM ? Settings.GUI_SELL_PLACE_ITEM_ITEMS_SINGLE_LORE.getStringList() : Settings.GUI_SELL_PLACE_ITEM_ITEMS_BUNDLE_LORE.getStringList())

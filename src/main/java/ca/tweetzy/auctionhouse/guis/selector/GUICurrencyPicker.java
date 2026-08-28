@@ -4,13 +4,13 @@ import ca.tweetzy.auctionhouse.AuctionHouse;
 import ca.tweetzy.auctionhouse.api.currency.AbstractCurrency;
 import ca.tweetzy.auctionhouse.api.currency.IconableCurrency;
 import ca.tweetzy.auctionhouse.guis.AuctionPagedGUI;
+import ca.tweetzy.auctionhouse.helpers.ComponentItem;
 import ca.tweetzy.auctionhouse.impl.currency.ItemCurrency;
 import ca.tweetzy.auctionhouse.settings.Settings;
 import ca.tweetzy.flight.comp.enums.CompMaterial;
 import ca.tweetzy.flight.gui.Gui;
 import ca.tweetzy.flight.gui.events.GuiClickEvent;
 import ca.tweetzy.flight.gui.helper.InventoryBorder;
-import ca.tweetzy.flight.utils.QuickItem;
 import ca.tweetzy.flight.utils.Replacer;
 import lombok.NonNull;
 import org.bukkit.entity.Player;
@@ -38,7 +38,7 @@ public final class GUICurrencyPicker extends AuctionPagedGUI<AbstractCurrency> {
 
 		// custom item
 		if (Settings.CURRENCY_ALLOW_CUSTOM.getBoolean())
-			setButton(getRows() - 1, 4, QuickItem
+			setButton(getRows() - 1, 4, ComponentItem
 					.of(CompMaterial.HOPPER)
 					.name(Settings.GUI_CURRENCY_PICKER_ITEMS_CUSTOM_NAME.getString())
 					.lore(Settings.GUI_CURRENCY_PICKER_ITEMS_CUSTOM_LORE.getStringList()).make(), click -> {
@@ -67,18 +67,18 @@ public final class GUICurrencyPicker extends AuctionPagedGUI<AbstractCurrency> {
 
 	@Override
 	protected ItemStack makeDisplayItem(AbstractCurrency currency) {
-		QuickItem quickItem = QuickItem.of(CompMaterial.PAPER);
+		ComponentItem displayItem = ComponentItem.of(CompMaterial.PAPER);
 
 		if (currency instanceof IconableCurrency) {
 			IconableCurrency iconableCurrency = (IconableCurrency) currency;
-			quickItem = QuickItem.of(iconableCurrency.getIcon());
+			displayItem = ComponentItem.of(iconableCurrency.getIcon());
 		}
 
-		quickItem.name(currency.getCurrencyName().equalsIgnoreCase("vault") ? "&a" + Settings.CURRENCY_VAULT_SYMBOL.getString() : "&e" + currency.getDisplayName());
+		displayItem.name(currency.getCurrencyName().equalsIgnoreCase("vault") ? "&a" + Settings.CURRENCY_VAULT_SYMBOL.getString() : "&e" + currency.getDisplayName());
 
-		quickItem.lore(Replacer.replaceVariables(Settings.GUI_CURRENCY_PICKER_ITEMS_CURRENCY_LORE.getStringList(), "currency_owning_plugin", currency.getOwningPlugin()));
+		displayItem.lore(Replacer.replaceVariables(Settings.GUI_CURRENCY_PICKER_ITEMS_CURRENCY_LORE.getStringList(), "currency_owning_plugin", currency.getOwningPlugin()));
 
-		return quickItem.make();
+		return displayItem.make();
 	}
 
 	@Override

@@ -21,9 +21,9 @@ package ca.tweetzy.auctionhouse.guis.admin;
 import ca.tweetzy.auctionhouse.api.AuctionAPI;
 import ca.tweetzy.auctionhouse.auction.AuctionAdminLog;
 import ca.tweetzy.auctionhouse.guis.AuctionPagedGUI;
+import ca.tweetzy.auctionhouse.helpers.ComponentItem;
 import ca.tweetzy.auctionhouse.settings.Settings;
 import ca.tweetzy.flight.gui.events.GuiClickEvent;
-import ca.tweetzy.flight.utils.QuickItem;
 import ca.tweetzy.flight.utils.Replacer;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
@@ -57,7 +57,7 @@ public final class GUIAdminLogs extends AuctionPagedGUI<AuctionAdminLog> {
 
 	@Override
 	protected ItemStack makeDisplayItem(AuctionAdminLog log) {
-		return QuickItem
+		return ComponentItem
 				.of(log.getItem())
 				.name(AuctionAPI.getInstance().getItemName(log.getItem()))
 				.lore(this.player, Replacer.replaceVariables(Settings.GUI_LOGS_LORE.getStringList(),

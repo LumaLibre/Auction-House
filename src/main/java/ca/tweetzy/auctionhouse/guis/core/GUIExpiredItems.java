@@ -26,12 +26,12 @@ import ca.tweetzy.auctionhouse.guis.AuctionPagedGUI;
 import ca.tweetzy.auctionhouse.guis.confirmation.GUIGeneralConfirm;
 import ca.tweetzy.auctionhouse.guis.helpers.GUIFilterHelper;
 import ca.tweetzy.auctionhouse.helpers.BundleUtil;
+import ca.tweetzy.auctionhouse.helpers.ComponentItem;
 import ca.tweetzy.auctionhouse.settings.Settings;
 import ca.tweetzy.core.utils.PlayerUtils;
 import ca.tweetzy.flight.gui.Gui;
 import ca.tweetzy.flight.gui.events.GuiClickEvent;
 import ca.tweetzy.flight.nbtapi.NBT;
-import ca.tweetzy.flight.utils.QuickItem;
 import org.bukkit.event.inventory.InventoryType;
 import org.bukkit.inventory.ItemStack;
 
@@ -151,13 +151,13 @@ public class GUIExpiredItems extends AuctionPagedGUI<AuctionedItem> {
 		});
 
 		if (Settings.STORE_PAYMENTS_FOR_MANUAL_COLLECTION.getBoolean()) {
-			setButton(5, 2, QuickItem
+			setButton(5, 2, ComponentItem
 					.of(Settings.GUI_EXPIRED_AUCTIONS_PAYMENTS_ITEM.getString())
 					.name(Settings.GUI_EXPIRED_AUCTIONS_PAYMENTS_NAME.getString()).lore(this.player, Settings.GUI_EXPIRED_AUCTIONS_PAYMENTS_LORE.getStringList())
 					.make(), e -> e.manager.showGUI(e.player, new GUIPaymentCollection(this, this.auctionPlayer)));
 		}
 
-		setButton(5, 1, QuickItem
+		setButton(5, 1, ComponentItem
 				.of(Settings.GUI_EXPIRED_AUCTIONS_ITEM.getString())
 				.name(Settings.GUI_EXPIRED_AUCTIONS_NAME.getString())
 				.lore(this.player, Settings.GUI_EXPIRED_AUCTIONS_LORE.getStringList())

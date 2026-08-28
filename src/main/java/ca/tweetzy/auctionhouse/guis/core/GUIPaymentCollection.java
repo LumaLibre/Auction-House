@@ -23,10 +23,10 @@ import ca.tweetzy.auctionhouse.api.AuctionAPI;
 import ca.tweetzy.auctionhouse.auction.AuctionPayment;
 import ca.tweetzy.auctionhouse.auction.AuctionPlayer;
 import ca.tweetzy.auctionhouse.guis.AuctionPagedGUI;
+import ca.tweetzy.auctionhouse.helpers.ComponentItem;
 import ca.tweetzy.auctionhouse.settings.Settings;
 import ca.tweetzy.flight.gui.Gui;
 import ca.tweetzy.flight.gui.events.GuiClickEvent;
-import ca.tweetzy.flight.utils.QuickItem;
 import ca.tweetzy.flight.utils.Replacer;
 import org.bukkit.inventory.ItemStack;
 
@@ -61,7 +61,7 @@ public class GUIPaymentCollection extends AuctionPagedGUI<AuctionPayment> {
 
 	@Override
 	protected ItemStack makeDisplayItem(AuctionPayment payment) {
-		return QuickItem
+		return ComponentItem
 				.of(Settings.GUI_PAYMENT_COLLECTION_PAYMENT_ITEM.getString())
 				.name(Replacer.replaceVariables(Settings.GUI_PAYMENT_COLLECTION_PAYMENT_NAME.getString(), "payment_amount", AuctionHouse.getAPI().getNumberAsCurrency(payment.getAmount(), false)))
 				.lore(this.player, Replacer.replaceVariables(Settings.GUI_PAYMENT_COLLECTION_PAYMENT_LORE.getStringList(),
@@ -93,7 +93,7 @@ public class GUIPaymentCollection extends AuctionPagedGUI<AuctionPayment> {
 	protected void drawFixed() {
 		applyBackExit();
 
-		setButton(5, 1, QuickItem.of(Settings.GUI_PAYMENT_COLLECTION_ITEM.getString())
+		setButton(5, 1, ComponentItem.of(Settings.GUI_PAYMENT_COLLECTION_ITEM.getString())
 				.name(Settings.GUI_PAYMENT_COLLECTION_NAME.getString())
 				.lore(this.player, Settings.GUI_PAYMENT_COLLECTION_LORE.getStringList())
 				.make(), e -> {

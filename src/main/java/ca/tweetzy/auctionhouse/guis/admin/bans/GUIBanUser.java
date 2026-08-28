@@ -3,9 +3,9 @@ package ca.tweetzy.auctionhouse.guis.admin.bans;
 import ca.tweetzy.auctionhouse.AuctionHouse;
 import ca.tweetzy.auctionhouse.api.ban.Ban;
 import ca.tweetzy.auctionhouse.guis.AuctionBaseGUI;
+import ca.tweetzy.auctionhouse.helpers.ComponentItem;
 import ca.tweetzy.auctionhouse.helpers.TimeConverter;
 import ca.tweetzy.auctionhouse.settings.Settings;
-import ca.tweetzy.flight.utils.QuickItem;
 import ca.tweetzy.flight.utils.Replacer;
 import ca.tweetzy.flight.utils.input.TitleInput;
 import lombok.NonNull;
@@ -21,14 +21,14 @@ public final class GUIBanUser extends AuctionBaseGUI {
 		super(null, player, Settings.GUI_BAN_TITLE.getString(), 6);
 		this.ban = ban;
 
-		setDefaultItem(QuickItem.bg(QuickItem.of(Settings.GUI_BAN_BG_ITEM.getString()).make()));
+		setDefaultItem(ComponentItem.bg(ComponentItem.of(Settings.GUI_BAN_BG_ITEM.getString()).make()));
 		draw();
 	}
 
 	@Override
 	protected void draw() {
 
-		setItem(1, 4, QuickItem
+		setItem(1, 4, ComponentItem
 				.of(Bukkit.getOfflinePlayer(ban.getId()))
 				.name(Settings.GUI_BAN_ITEMS_PLAYER_NAME.getString().replace("%player_name%", this.ban.locatePlayer().getName()))
 				.lore(this.player, Settings.GUI_BAN_ITEMS_PLAYER_LORE.getStringList())
@@ -46,7 +46,7 @@ public final class GUIBanUser extends AuctionBaseGUI {
 		// time
 		drawTimeButton();
 
-		setButton(getRows() - 1, 4, QuickItem
+		setButton(getRows() - 1, 4, ComponentItem
 				.of(Settings.GUI_BAN_ITEMS_CREATE_ITEM.getString())
 				.name(Settings.GUI_BAN_ITEMS_CREATE_NAME.getString())
 				.lore(this.player, Replacer.replaceVariables(Settings.GUI_BAN_ITEMS_CREATE_LORE.getStringList()))
@@ -69,7 +69,7 @@ public final class GUIBanUser extends AuctionBaseGUI {
 	}
 
 	private void drawTypesButton() {
-		setButton(3, 1, QuickItem
+		setButton(3, 1, ComponentItem
 				.of(Settings.GUI_BAN_ITEMS_TYPES_ITEM.getString())
 				.name(Settings.GUI_BAN_ITEMS_TYPES_NAME.getString())
 				.lore(this.player, Replacer.replaceVariables(Settings.GUI_BAN_ITEMS_TYPES_LORE.getStringList(), "ban_type_list", this.ban.getBansAsString()))
@@ -77,7 +77,7 @@ public final class GUIBanUser extends AuctionBaseGUI {
 	}
 
 	private void drawPermaButton() {
-		setButton(3, 3, QuickItem
+		setButton(3, 3, ComponentItem
 				.of(Settings.GUI_BAN_ITEMS_PERMA_ITEM.getString())
 				.name(Settings.GUI_BAN_ITEMS_PERMA_NAME.getString())
 				.lore(this.player, Replacer.replaceVariables(Settings.GUI_BAN_ITEMS_PERMA_LORE.getStringList(), "is_true", (this.ban.isPermanent() ? "&aTrue" : "&cFalse")))
@@ -89,7 +89,7 @@ public final class GUIBanUser extends AuctionBaseGUI {
 	}
 
 	private void drawReasonButton() {
-		setButton(3, 5, QuickItem
+		setButton(3, 5, ComponentItem
 				.of(Settings.GUI_BAN_ITEMS_REASON_ITEM.getString())
 				.name(Settings.GUI_BAN_ITEMS_REASON_NAME.getString())
 				.lore(this.player, Replacer.replaceVariables(Settings.GUI_BAN_ITEMS_REASON_LORE.getStringList(), "ban_reason", this.ban.getReason()))
@@ -110,7 +110,7 @@ public final class GUIBanUser extends AuctionBaseGUI {
 	}
 
 	private void drawTimeButton() {
-		setButton(3, 7, QuickItem
+		setButton(3, 7, ComponentItem
 				.of(Settings.GUI_BAN_ITEMS_TIME_ITEM.getString())
 				.name(Settings.GUI_BAN_ITEMS_TIME_NAME.getString())
 				.lore(this.player, Replacer.replaceVariables(Settings.GUI_BAN_ITEMS_TIME_LORE.getStringList(), "ban_time", this.ban.getReadableExpirationDate()))

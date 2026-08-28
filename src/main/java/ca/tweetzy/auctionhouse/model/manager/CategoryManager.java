@@ -6,11 +6,11 @@ import ca.tweetzy.auctionhouse.api.auction.category.CategoryFieldCondition;
 import ca.tweetzy.auctionhouse.api.auction.category.CategoryStringComparison;
 import ca.tweetzy.auctionhouse.api.auction.category.ItemCategory;
 import ca.tweetzy.auctionhouse.api.manager.KeyValueManager;
+import ca.tweetzy.auctionhouse.helpers.ComponentItem;
 import ca.tweetzy.auctionhouse.impl.category.AuctionCategoryCondition;
 import ca.tweetzy.auctionhouse.impl.category.AuctionItemCategory;
 import ca.tweetzy.flight.comp.enums.CompMaterial;
 import ca.tweetzy.flight.utils.ChatUtil;
-import ca.tweetzy.flight.utils.QuickItem;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.YamlConfiguration;
 
@@ -48,7 +48,7 @@ public final class CategoryManager extends KeyValueManager<String, ItemCategory>
 
 			// apply the icon
 			if (ymlFile.contains("icon") && ymlFile.isString("icon"))
-				category.setIcon(QuickItem.of(ymlFile.getString("icon", "PAPER")).make());
+				category.setIcon(ComponentItem.of(ymlFile.getString("icon", "PAPER")).make());
 
 			// apply name
 			if (ymlFile.contains("name") && ymlFile.isString("name"))

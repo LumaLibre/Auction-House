@@ -18,6 +18,7 @@
 
 package ca.tweetzy.auctionhouse.guis.core.bid;
 
+import ca.tweetzy.auctionhouse.helpers.ComponentItem;
 import ca.tweetzy.auctionhouse.AuctionHouse;
 import ca.tweetzy.auctionhouse.api.AuctionAPI;
 import ca.tweetzy.auctionhouse.auction.AuctionPayment;
@@ -30,7 +31,6 @@ import ca.tweetzy.auctionhouse.guis.confirmation.GUIConfirmBid;
 import ca.tweetzy.auctionhouse.guis.core.GUIAuctionHouse;
 import ca.tweetzy.auctionhouse.settings.Settings;
 import ca.tweetzy.flight.utils.MathUtil;
-import ca.tweetzy.flight.utils.QuickItem;
 
 import java.util.HashMap;
 
@@ -56,7 +56,7 @@ public class GUIBid extends AuctionBaseGUI {
 		super(new GUIAuctionHouse(auctionPlayer), auctionPlayer.getPlayer(), Settings.GUI_BIDDING_TITLE.getString(), 3);
 		this.auctionPlayer = auctionPlayer;
 		this.auctionItem = auctionItem;
-		setDefaultItem(QuickItem.bg(QuickItem.of(Settings.GUI_BIDDING_BG_ITEM.getString()).make()));
+		setDefaultItem(ComponentItem.bg(ComponentItem.of(Settings.GUI_BIDDING_BG_ITEM.getString()).make()));
 		setOnClose(close -> close.manager.showGUI(close.player, new GUIAuctionHouse(this.auctionPlayer)));
 		draw();
 	}
@@ -68,7 +68,7 @@ public class GUIBid extends AuctionBaseGUI {
 		// Watchlist toggle (only if not own listing and watchlist enabled)
 		if (Settings.WATCHLIST_ENABLED.getBoolean() && !this.auctionPlayer.getUuid().equals(this.auctionItem.getOwner())) {
 			boolean watching = AuctionHouse.getWatchlistManager().isWatching(this.auctionPlayer.getUuid(), this.auctionItem.getId());
-			setButton(2, 4, QuickItem
+			setButton(2, 4, ComponentItem
 					.of(watching ? "BARRIER" : "BOOKMARK")
 					.name(watching ? "&c&lRemove from Watchlist" : "&a&lAdd to Watchlist")
 					.lore("&7Click to " + (watching ? "remove this listing from" : "add this listing to") + " your watchlist.")
@@ -101,7 +101,7 @@ public class GUIBid extends AuctionBaseGUI {
 			});
 		}
 
-		setButton(1, 2, QuickItem
+		setButton(1, 2, ComponentItem
 				.of(Settings.GUI_BIDDING_ITEMS_DEFAULT_ITEM.getString())
 				.name(Settings.GUI_BIDDING_ITEMS_DEFAULT_NAME.getString())
 				.lore(this.player, Settings.GUI_BIDDING_ITEMS_DEFAULT_LORE.getStringList()).make(), e -> {
@@ -118,7 +118,7 @@ public class GUIBid extends AuctionBaseGUI {
 		});
 
 		// TODO UPDATE BID
-		setButton(1, 6, QuickItem
+		setButton(1, 6, ComponentItem
 				.of(Settings.GUI_BIDDING_ITEMS_CUSTOM_ITEM.getString())
 				.name(Settings.GUI_BIDDING_ITEMS_CUSTOM_NAME.getString())
 				.lore(this.player, Settings.GUI_BIDDING_ITEMS_CUSTOM_LORE.getStringList())

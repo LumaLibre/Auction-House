@@ -24,9 +24,9 @@ import ca.tweetzy.auctionhouse.auction.AuctionPlayer;
 import ca.tweetzy.auctionhouse.auction.AuctionedItem;
 import ca.tweetzy.auctionhouse.auction.enums.AuctionStackType;
 import ca.tweetzy.auctionhouse.guis.AuctionPagedGUI;
+import ca.tweetzy.auctionhouse.helpers.ComponentItem;
 import ca.tweetzy.auctionhouse.settings.Settings;
 import ca.tweetzy.flight.gui.events.GuiClickEvent;
-import ca.tweetzy.flight.utils.QuickItem;
 import org.bukkit.event.inventory.ClickType;
 import org.bukkit.inventory.ItemStack;
 
@@ -93,7 +93,7 @@ public class GUIWatchedListings extends AuctionPagedGUI<AuctionedItem> {
 
 		if (this.items.isEmpty()) {
 			int emptySlot = 22;
-			setItem(emptySlot, QuickItem
+			setItem(emptySlot, ComponentItem
 					.of(Settings.GUI_WATCHLIST_EMPTY_ITEM.getString())
 					.name(Settings.GUI_WATCHLIST_EMPTY_NAME.getString())
 					.lore(this.player, Settings.GUI_WATCHLIST_EMPTY_LORE.getStringList())

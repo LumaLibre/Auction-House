@@ -23,9 +23,9 @@ import ca.tweetzy.auctionhouse.api.AuctionAPI;
 import ca.tweetzy.auctionhouse.auction.AuctionPlayer;
 import ca.tweetzy.auctionhouse.auction.enums.AuctionSaleType;
 import ca.tweetzy.auctionhouse.guis.AuctionBaseGUI;
+import ca.tweetzy.auctionhouse.helpers.ComponentItem;
 import ca.tweetzy.auctionhouse.settings.Settings;
 import ca.tweetzy.auctionhouse.transaction.Transaction;
-import ca.tweetzy.flight.utils.QuickItem;
 import ca.tweetzy.flight.utils.Replacer;
 import org.bukkit.Bukkit;
 import org.bukkit.OfflinePlayer;
@@ -42,7 +42,7 @@ public class GUITransactionView extends AuctionBaseGUI {
 
 	public GUITransactionView(AuctionPlayer auctionPlayer, Transaction transaction, boolean showAll) {
 		super(new GUITransactionList(auctionPlayer.getPlayer(), showAll), auctionPlayer.getPlayer(), Settings.GUI_TRANSACTION_VIEW_TITLE.getString(), 6);
-		setDefaultItem(QuickItem.bg(QuickItem.of(Settings.GUI_TRANSACTION_VIEW_BACKGROUND_ITEM.getString()).make()));
+		setDefaultItem(ComponentItem.bg(ComponentItem.of(Settings.GUI_TRANSACTION_VIEW_BACKGROUND_ITEM.getString()).make()));
 		setUseLockedCells(Settings.GUI_TRANSACTION_VIEW_BACKGROUND_FILL.getBoolean());
 		this.transaction = transaction;
 
@@ -59,7 +59,7 @@ public class GUITransactionView extends AuctionBaseGUI {
 		final OfflinePlayer seller = Bukkit.getOfflinePlayer(transaction.getSeller());
 		final OfflinePlayer buyer = Bukkit.getOfflinePlayer(transaction.getBuyer());
 
-		setItem(3, 2, QuickItem
+		setItem(3, 2, ComponentItem
 				.of(AuctionAPI.getInstance().getPlayerHead(seller.getName()))
 				.name(Replacer.replaceVariables(Settings.GUI_TRANSACTION_VIEW_ITEM_SELLER_NAME.getString(), "seller", seller.hasPlayedBefore() ? seller.getName() : SERVER_LISTING_NAME))
 				.lore(this.player, Replacer.replaceVariables(Settings.GUI_TRANSACTION_VIEW_ITEM_SELLER_LORE.getStringList(),
@@ -69,7 +69,7 @@ public class GUITransactionView extends AuctionBaseGUI {
 						"date", AuctionAPI.getInstance().convertMillisToDate(transaction.getTransactionTime())))
 				.make());
 
-		setItem(3, 6, QuickItem
+		setItem(3, 6, ComponentItem
 				.of(AuctionAPI.getInstance().getPlayerHead(Bukkit.getOfflinePlayer(transaction.getBuyer()).getName()))
 				.name(Replacer.replaceVariables(Settings.GUI_TRANSACTION_VIEW_ITEM_BUYER_NAME.getString(), "buyer", buyer.getName()))
 				.lore(this.player, Replacer.replaceVariables(Settings.GUI_TRANSACTION_VIEW_ITEM_BUYER_LORE.getStringList(),
@@ -80,7 +80,7 @@ public class GUITransactionView extends AuctionBaseGUI {
 				.make());
 
 
-		setItem(3, 4, QuickItem
+		setItem(3, 4, ComponentItem
 				.of(Settings.GUI_TRANSACTION_VIEW_ITEM_INFO_ITEM.getString())
 				.name(Replacer.replaceVariables(Settings.GUI_TRANSACTION_VIEW_ITEM_INFO_NAME.getString(), "transaction_id", transaction.getId().toString()))
 				.lore(this.player, Replacer.replaceVariables(Settings.GUI_TRANSACTION_VIEW_ITEM_INFO_LORE.getStringList(),

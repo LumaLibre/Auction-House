@@ -23,11 +23,11 @@ import ca.tweetzy.auctionhouse.auction.AuctionPlayer;
 import ca.tweetzy.auctionhouse.auction.enums.AuctionItemCategory;
 import ca.tweetzy.auctionhouse.guis.AuctionBaseGUI;
 import ca.tweetzy.auctionhouse.guis.core.GUIAuctionHouse;
+import ca.tweetzy.auctionhouse.helpers.ComponentItem;
 import ca.tweetzy.auctionhouse.helpers.SlotHelper;
 import ca.tweetzy.auctionhouse.settings.Settings;
 import ca.tweetzy.core.input.ChatPrompt;
 import ca.tweetzy.flight.utils.Common;
-import ca.tweetzy.flight.utils.QuickItem;
 import ca.tweetzy.flight.utils.Replacer;
 
 /**
@@ -45,7 +45,7 @@ public class GUIFilterSelection extends AuctionBaseGUI {
 		super(new GUIAuctionHouse(auctionPlayer), auctionPlayer.getPlayer(), Settings.GUI_FILTER_TITLE.getString(), 5);
 		this.auctionPlayer = auctionPlayer;
 
-		setDefaultItem(QuickItem.bg(QuickItem.of(Settings.GUI_FILTER_BG_ITEM.getString()).make()));
+		setDefaultItem(ComponentItem.bg(ComponentItem.of(Settings.GUI_FILTER_BG_ITEM.getString()).make()));
 		setOnClose(closed -> closed.manager.showGUI(closed.player, new GUIAuctionHouse(this.auctionPlayer)));
 		draw();
 
@@ -55,7 +55,7 @@ public class GUIFilterSelection extends AuctionBaseGUI {
 	protected void draw() {
 
 		if (AuctionItemCategory.ALL.isEnabled())
-			SlotHelper.getButtonSlots(Settings.GUI_FILTER_ITEMS_ALL_SLOTS.getString()).forEach(slot -> setButton(slot, QuickItem.of(Settings.GUI_FILTER_ITEMS_ALL_ITEM.getString()).name(Settings.GUI_FILTER_ITEMS_ALL_NAME.getString()).lore(this.player, Settings.GUI_FILTER_ITEMS_ALL_LORE.getStringList()).make(), e -> {
+			SlotHelper.getButtonSlots(Settings.GUI_FILTER_ITEMS_ALL_SLOTS.getString()).forEach(slot -> setButton(slot, ComponentItem.of(Settings.GUI_FILTER_ITEMS_ALL_ITEM.getString()).name(Settings.GUI_FILTER_ITEMS_ALL_NAME.getString()).lore(this.player, Settings.GUI_FILTER_ITEMS_ALL_LORE.getStringList()).make(), e -> {
 				this.auctionPlayer.setSelectedFilter(AuctionItemCategory.ALL);
 				updatePlayerFilter(this.auctionPlayer);
 				e.manager.showGUI(e.player, new GUIAuctionHouse(this.auctionPlayer));
@@ -63,14 +63,14 @@ public class GUIFilterSelection extends AuctionBaseGUI {
 
 
 		if (AuctionItemCategory.SELF.isEnabled())
-			SlotHelper.getButtonSlots(Settings.GUI_FILTER_ITEMS_OWN_SLOTS.getString()).forEach(slot -> setButton(slot, QuickItem.of(this.player).name(Settings.GUI_FILTER_ITEMS_OWN_NAME.getString()).lore(this.player, Settings.GUI_FILTER_ITEMS_OWN_LORE.getStringList()).make(), e -> {
+			SlotHelper.getButtonSlots(Settings.GUI_FILTER_ITEMS_OWN_SLOTS.getString()).forEach(slot -> setButton(slot, ComponentItem.of(this.player).name(Settings.GUI_FILTER_ITEMS_OWN_NAME.getString()).lore(this.player, Settings.GUI_FILTER_ITEMS_OWN_LORE.getStringList()).make(), e -> {
 				this.auctionPlayer.setSelectedFilter(AuctionItemCategory.SELF);
 				updatePlayerFilter(this.auctionPlayer);
 				e.manager.showGUI(e.player, new GUIAuctionHouse(this.auctionPlayer));
 			}));
 
 		if (AuctionItemCategory.SEARCH.isEnabled())
-			SlotHelper.getButtonSlots(Settings.GUI_FILTER_ITEMS_SEARCH_SLOTS.getString()).forEach(slot -> setButton(slot, QuickItem.of(Settings.GUI_FILTER_ITEMS_SEARCH_ITEM.getString()).name(Settings.GUI_FILTER_ITEMS_SEARCH_NAME.getString()).lore(this.player, Replacer.replaceVariables(Settings.GUI_FILTER_ITEMS_SEARCH_LORE.getStringList(), "filter_search_phrase", this.auctionPlayer.getCurrentSearchPhrase())).make(), e -> {
+			SlotHelper.getButtonSlots(Settings.GUI_FILTER_ITEMS_SEARCH_SLOTS.getString()).forEach(slot -> setButton(slot, ComponentItem.of(Settings.GUI_FILTER_ITEMS_SEARCH_ITEM.getString()).name(Settings.GUI_FILTER_ITEMS_SEARCH_NAME.getString()).lore(this.player, Replacer.replaceVariables(Settings.GUI_FILTER_ITEMS_SEARCH_LORE.getStringList(), "filter_search_phrase", this.auctionPlayer.getCurrentSearchPhrase())).make(), e -> {
 				if (!e.player.hasPermission("auctionhouse.cmd.search")) {
 					AuctionHouse.getInstance().getLocale().getMessage("commands.no_permission").sendPrefixedMessage(e.player);
 					return;
@@ -88,7 +88,7 @@ public class GUIFilterSelection extends AuctionBaseGUI {
 			}));
 
 		if (AuctionItemCategory.MISC.isEnabled())
-			SlotHelper.getButtonSlots(Settings.GUI_FILTER_ITEMS_MISC_SLOTS.getString()).forEach(slot -> setButton(slot, QuickItem.of(Settings.GUI_FILTER_ITEMS_MISC_ITEM.getString()).name(Settings.GUI_FILTER_ITEMS_MISC_NAME.getString()).lore(this.player, Settings.GUI_FILTER_ITEMS_MISC_LORE.getStringList()).make(), e -> {
+			SlotHelper.getButtonSlots(Settings.GUI_FILTER_ITEMS_MISC_SLOTS.getString()).forEach(slot -> setButton(slot, ComponentItem.of(Settings.GUI_FILTER_ITEMS_MISC_ITEM.getString()).name(Settings.GUI_FILTER_ITEMS_MISC_NAME.getString()).lore(this.player, Settings.GUI_FILTER_ITEMS_MISC_LORE.getStringList()).make(), e -> {
 				this.auctionPlayer.setSelectedFilter(AuctionItemCategory.MISC);
 				updatePlayerFilter(this.auctionPlayer);
 				e.manager.showGUI(e.player, new GUIAuctionHouse(this.auctionPlayer));
@@ -96,7 +96,7 @@ public class GUIFilterSelection extends AuctionBaseGUI {
 
 
 		if (AuctionItemCategory.ENCHANTS.isEnabled())
-			SlotHelper.getButtonSlots(Settings.GUI_FILTER_ITEMS_ENCHANTS_SLOTS.getString()).forEach(slot -> setButton(slot, QuickItem.of(Settings.GUI_FILTER_ITEMS_ENCHANTS_ITEM.getString()).name(Settings.GUI_FILTER_ITEMS_ENCHANTS_NAME.getString()).lore(this.player, Settings.GUI_FILTER_ITEMS_ENCHANTS_LORE.getStringList()).make(), e -> {
+			SlotHelper.getButtonSlots(Settings.GUI_FILTER_ITEMS_ENCHANTS_SLOTS.getString()).forEach(slot -> setButton(slot, ComponentItem.of(Settings.GUI_FILTER_ITEMS_ENCHANTS_ITEM.getString()).name(Settings.GUI_FILTER_ITEMS_ENCHANTS_NAME.getString()).lore(this.player, Settings.GUI_FILTER_ITEMS_ENCHANTS_LORE.getStringList()).make(), e -> {
 				this.auctionPlayer.setSelectedFilter(AuctionItemCategory.ENCHANTS);
 				updatePlayerFilter(this.auctionPlayer);
 				e.manager.showGUI(e.player, new GUIAuctionHouse(this.auctionPlayer));
@@ -104,7 +104,7 @@ public class GUIFilterSelection extends AuctionBaseGUI {
 
 
 		if (AuctionItemCategory.ARMOR.isEnabled())
-			SlotHelper.getButtonSlots(Settings.GUI_FILTER_ITEMS_ARMOR_SLOTS.getString()).forEach(slot -> setButton(slot, QuickItem.of(Settings.GUI_FILTER_ITEMS_ARMOR_ITEM.getString()).name(Settings.GUI_FILTER_ITEMS_ARMOR_NAME.getString()).lore(this.player, Settings.GUI_FILTER_ITEMS_ARMOR_LORE.getStringList()).make(), e -> {
+			SlotHelper.getButtonSlots(Settings.GUI_FILTER_ITEMS_ARMOR_SLOTS.getString()).forEach(slot -> setButton(slot, ComponentItem.of(Settings.GUI_FILTER_ITEMS_ARMOR_ITEM.getString()).name(Settings.GUI_FILTER_ITEMS_ARMOR_NAME.getString()).lore(this.player, Settings.GUI_FILTER_ITEMS_ARMOR_LORE.getStringList()).make(), e -> {
 				this.auctionPlayer.setSelectedFilter(AuctionItemCategory.ARMOR);
 				updatePlayerFilter(this.auctionPlayer);
 				e.manager.showGUI(e.player, new GUIAuctionHouse(this.auctionPlayer));
@@ -112,7 +112,7 @@ public class GUIFilterSelection extends AuctionBaseGUI {
 
 
 		if (AuctionItemCategory.WEAPONS.isEnabled())
-			SlotHelper.getButtonSlots(Settings.GUI_FILTER_ITEMS_WEAPONS_SLOTS.getString()).forEach(slot -> setButton(slot, QuickItem.of(Settings.GUI_FILTER_ITEMS_WEAPONS_ITEM.getString()).name(Settings.GUI_FILTER_ITEMS_WEAPONS_NAME.getString()).lore(this.player, Settings.GUI_FILTER_ITEMS_WEAPONS_LORE.getStringList()).make(), e -> {
+			SlotHelper.getButtonSlots(Settings.GUI_FILTER_ITEMS_WEAPONS_SLOTS.getString()).forEach(slot -> setButton(slot, ComponentItem.of(Settings.GUI_FILTER_ITEMS_WEAPONS_ITEM.getString()).name(Settings.GUI_FILTER_ITEMS_WEAPONS_NAME.getString()).lore(this.player, Settings.GUI_FILTER_ITEMS_WEAPONS_LORE.getStringList()).make(), e -> {
 				this.auctionPlayer.setSelectedFilter(AuctionItemCategory.WEAPONS);
 				updatePlayerFilter(this.auctionPlayer);
 				e.manager.showGUI(e.player, new GUIAuctionHouse(this.auctionPlayer));
@@ -120,7 +120,7 @@ public class GUIFilterSelection extends AuctionBaseGUI {
 
 
 		if (AuctionItemCategory.TOOLS.isEnabled())
-			SlotHelper.getButtonSlots(Settings.GUI_FILTER_ITEMS_TOOLS_SLOTS.getString()).forEach(slot -> setButton(slot, QuickItem.of(Settings.GUI_FILTER_ITEMS_TOOLS_ITEM.getString()).name(Settings.GUI_FILTER_ITEMS_TOOLS_NAME.getString()).lore(this.player, Settings.GUI_FILTER_ITEMS_TOOLS_LORE.getStringList()).make(), e -> {
+			SlotHelper.getButtonSlots(Settings.GUI_FILTER_ITEMS_TOOLS_SLOTS.getString()).forEach(slot -> setButton(slot, ComponentItem.of(Settings.GUI_FILTER_ITEMS_TOOLS_ITEM.getString()).name(Settings.GUI_FILTER_ITEMS_TOOLS_NAME.getString()).lore(this.player, Settings.GUI_FILTER_ITEMS_TOOLS_LORE.getStringList()).make(), e -> {
 				this.auctionPlayer.setSelectedFilter(AuctionItemCategory.TOOLS);
 				updatePlayerFilter(this.auctionPlayer);
 				e.manager.showGUI(e.player, new GUIAuctionHouse(this.auctionPlayer));
@@ -128,7 +128,7 @@ public class GUIFilterSelection extends AuctionBaseGUI {
 
 
 		if (AuctionItemCategory.SPAWNERS.isEnabled())
-			SlotHelper.getButtonSlots(Settings.GUI_FILTER_ITEMS_SPAWNERS_SLOTS.getString()).forEach(slot -> setButton(slot, QuickItem.of(Settings.GUI_FILTER_ITEMS_SPAWNERS_ITEM.getString()).name(Settings.GUI_FILTER_ITEMS_SPAWNERS_NAME.getString()).lore(this.player, Settings.GUI_FILTER_ITEMS_SPAWNERS_LORE.getStringList()).make(), e -> {
+			SlotHelper.getButtonSlots(Settings.GUI_FILTER_ITEMS_SPAWNERS_SLOTS.getString()).forEach(slot -> setButton(slot, ComponentItem.of(Settings.GUI_FILTER_ITEMS_SPAWNERS_ITEM.getString()).name(Settings.GUI_FILTER_ITEMS_SPAWNERS_NAME.getString()).lore(this.player, Settings.GUI_FILTER_ITEMS_SPAWNERS_LORE.getStringList()).make(), e -> {
 				this.auctionPlayer.setSelectedFilter(AuctionItemCategory.SPAWNERS);
 				updatePlayerFilter(this.auctionPlayer);
 				e.manager.showGUI(e.player, new GUIAuctionHouse(this.auctionPlayer));
@@ -136,14 +136,14 @@ public class GUIFilterSelection extends AuctionBaseGUI {
 
 
 		if (AuctionItemCategory.BLOCKS.isEnabled())
-			SlotHelper.getButtonSlots(Settings.GUI_FILTER_ITEMS_BLOCKS_SLOTS.getString()).forEach(slot -> setButton(slot, QuickItem.of(Settings.GUI_FILTER_ITEMS_BLOCKS_ITEM.getString()).name(Settings.GUI_FILTER_ITEMS_BLOCKS_NAME.getString()).lore(this.player, Settings.GUI_FILTER_ITEMS_BLOCKS_LORE.getStringList()).make(), e -> {
+			SlotHelper.getButtonSlots(Settings.GUI_FILTER_ITEMS_BLOCKS_SLOTS.getString()).forEach(slot -> setButton(slot, ComponentItem.of(Settings.GUI_FILTER_ITEMS_BLOCKS_ITEM.getString()).name(Settings.GUI_FILTER_ITEMS_BLOCKS_NAME.getString()).lore(this.player, Settings.GUI_FILTER_ITEMS_BLOCKS_LORE.getStringList()).make(), e -> {
 				this.auctionPlayer.setSelectedFilter(AuctionItemCategory.BLOCKS);
 				updatePlayerFilter(this.auctionPlayer);
 				e.manager.showGUI(e.player, new GUIAuctionHouse(this.auctionPlayer));
 			}));
 
 		if (AuctionItemCategory.POTIONS.isEnabled())
-			SlotHelper.getButtonSlots(Settings.GUI_FILTER_ITEMS_POTIONS_SLOTS.getString()).forEach(slot -> setButton(slot, QuickItem.of(Settings.GUI_FILTER_ITEMS_POTIONS_ITEM.getString()).name(Settings.GUI_FILTER_ITEMS_POTIONS_NAME.getString()).lore(this.player, Settings.GUI_FILTER_ITEMS_POTIONS_LORE.getStringList()).make(), e -> {
+			SlotHelper.getButtonSlots(Settings.GUI_FILTER_ITEMS_POTIONS_SLOTS.getString()).forEach(slot -> setButton(slot, ComponentItem.of(Settings.GUI_FILTER_ITEMS_POTIONS_ITEM.getString()).name(Settings.GUI_FILTER_ITEMS_POTIONS_NAME.getString()).lore(this.player, Settings.GUI_FILTER_ITEMS_POTIONS_LORE.getStringList()).make(), e -> {
 				this.auctionPlayer.setSelectedFilter(AuctionItemCategory.POTIONS);
 				updatePlayerFilter(this.auctionPlayer);
 				e.manager.showGUI(e.player, new GUIAuctionHouse(this.auctionPlayer));

@@ -27,10 +27,10 @@ import ca.tweetzy.auctionhouse.auction.enums.PaymentReason;
 import ca.tweetzy.auctionhouse.guis.AuctionUpdatingPagedGUI;
 import ca.tweetzy.auctionhouse.guis.confirmation.GUIConfirmCancel;
 import ca.tweetzy.auctionhouse.guis.helpers.GUIFilterHelper;
+import ca.tweetzy.auctionhouse.helpers.ComponentItem;
 import ca.tweetzy.auctionhouse.settings.Settings;
 import ca.tweetzy.flight.gui.events.GuiClickEvent;
 import ca.tweetzy.flight.utils.Common;
-import ca.tweetzy.flight.utils.QuickItem;
 import ca.tweetzy.flight.utils.messages.Titles;
 import org.bukkit.Bukkit;
 import org.bukkit.OfflinePlayer;
@@ -184,7 +184,7 @@ public class GUIActiveAuctions extends AuctionUpdatingPagedGUI<AuctionedItem> {
 			e.manager.showGUI(e.player, new GUIActiveAuctions(this.auctionPlayer));
 		});
 
-		setButton(5, 1, QuickItem
+		setButton(5, 1, ComponentItem
 				.of(Settings.GUI_ACTIVE_AUCTIONS_ITEM.getString())
 				.name(Settings.GUI_ACTIVE_AUCTIONS_NAME.getString())
 				.lore(this.player, Settings.GUI_ACTIVE_AUCTIONS_LORE.getStringList())

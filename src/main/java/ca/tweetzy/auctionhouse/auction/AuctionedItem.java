@@ -24,6 +24,8 @@ import ca.tweetzy.auctionhouse.api.currency.AbstractCurrency;
 import ca.tweetzy.auctionhouse.auction.enums.AuctionItemCategory;
 import ca.tweetzy.auctionhouse.auction.enums.AuctionStackType;
 import ca.tweetzy.auctionhouse.helpers.BundleUtil;
+import ca.tweetzy.auctionhouse.helpers.ComponentItem;
+import ca.tweetzy.auctionhouse.helpers.Components;
 import ca.tweetzy.auctionhouse.impl.currency.ItemCurrency;
 import ca.tweetzy.auctionhouse.model.MaterialCategorizer;
 import ca.tweetzy.auctionhouse.settings.Settings;
@@ -31,11 +33,12 @@ import ca.tweetzy.flight.comp.enums.CompMaterial;
 import ca.tweetzy.flight.comp.enums.ServerVersion;
 import ca.tweetzy.flight.nbtapi.NBT;
 import ca.tweetzy.flight.utils.Common;
-import ca.tweetzy.flight.utils.QuickItem;
 import ca.tweetzy.flight.utils.Replacer;
 import lombok.Getter;
 import lombok.NonNull;
 import lombok.Setter;
+import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer;
 import org.bukkit.Bukkit;
 import org.bukkit.OfflinePlayer;
 import org.bukkit.entity.Player;
@@ -159,7 +162,7 @@ public class AuctionedItem {
 	}
 
 	public ItemStack getBidStack(Player player) {
-		QuickItem itemStack = QuickItem.of(this.item.clone());
+		ComponentItem itemStack = ComponentItem.of(this.item.clone());
 		itemStack.amount(Math.max(this.item.getAmount(), 1));
 		List<String> lore = new ArrayList<>();
 
@@ -192,7 +195,7 @@ public class AuctionedItem {
 	}
 
 	public ItemStack getDisplayRequestStack(Player player, AuctionStackType type) {
-		QuickItem itemStack = QuickItem.of(this.item.clone());
+		ComponentItem itemStack = ComponentItem.of(this.item.clone());
 		itemStack.amount(Math.max(this.item.getAmount(), 1));
 
 		List<String> lore = new ArrayList<>();
@@ -338,13 +341,13 @@ public class AuctionedItem {
 
 //		itemStack.lore(player, BASE_LORE);
 		ItemMeta meta = this.item.hasItemMeta() ? itemStack.getItemMeta() : Bukkit.getItemFactory().getItemMeta(this.item.getType());
-		List<String> lore = new ArrayList<>();
+		List<Component> lore = new ArrayList<>();
 
-		if (meta != null && meta.getLore() != null)
-			lore = meta.getLore();
+		if (meta != null && meta.lore() != null)
+			lore.addAll(meta.lore());
 
-		lore.addAll(Common.colorize(BASE_LORE));
-		meta.setLore(lore);
+		lore.addAll(Components.lines(BASE_LORE));
+		meta.lore(lore);
 
 		itemStack.setItemMeta(meta);
 

@@ -31,6 +31,7 @@ import ca.tweetzy.auctionhouse.guis.core.GUIAuctionHouse;
 import ca.tweetzy.auctionhouse.guis.selector.GUICurrencyPicker;
 import ca.tweetzy.auctionhouse.helpers.AuctionCreator;
 import ca.tweetzy.auctionhouse.helpers.BundleUtil;
+import ca.tweetzy.auctionhouse.helpers.ComponentItem;
 import ca.tweetzy.auctionhouse.helpers.TimeConverter;
 import ca.tweetzy.auctionhouse.model.MaterialCategorizer;
 import ca.tweetzy.auctionhouse.settings.Settings;
@@ -39,7 +40,6 @@ import ca.tweetzy.flight.gui.Gui;
 import ca.tweetzy.flight.gui.events.GuiClickEvent;
 import ca.tweetzy.flight.utils.Common;
 import ca.tweetzy.flight.utils.MathUtil;
-import ca.tweetzy.flight.utils.QuickItem;
 import ca.tweetzy.flight.utils.Replacer;
 import ca.tweetzy.flight.utils.input.TitleInput;
 import lombok.NonNull;
@@ -73,7 +73,7 @@ public final class GUISellAuction extends AuctionBaseGUI {
 		this.currencyItem = currencyItem;
 		this.currency = currency;
 
-		setDefaultItem(QuickItem.bg(QuickItem.of(Settings.GUI_SELL_AUCTION_BG_ITEM.getString()).make()));
+		setDefaultItem(ComponentItem.bg(ComponentItem.of(Settings.GUI_SELL_AUCTION_BG_ITEM.getString()).make()));
 
 	setOnClose(close -> {
 		// Don't return item if we're opening an input (will be handled by onExit/onResult)
@@ -111,7 +111,7 @@ public final class GUISellAuction extends AuctionBaseGUI {
 		});
 
 		if (Settings.CURRENCY_ALLOW_PICK.getBoolean())
-			setButton(getRows() - 1, 8, QuickItem
+			setButton(getRows() - 1, 8, ComponentItem
 					.of(Settings.GUI_SELL_ITEM_ITEM_CURRENCY_ITEM.getString())
 					.name(Settings.GUI_SELL_ITEM_ITEM_CURRENCY_NAME.getString())
 					.lore(this.player, Settings.GUI_SELL_ITEM_ITEM_CURRENCY_LORE.getStringList())
@@ -130,7 +130,7 @@ public final class GUISellAuction extends AuctionBaseGUI {
 
 			final long[] times = AuctionAPI.getInstance().getRemainingTimeValues(this.listingTime / 1000);
 
-			setButton(3, 1, QuickItem
+			setButton(3, 1, ComponentItem
 					.of(Settings.GUI_SELL_AUCTION_ITEM_ITEMS_TIME_ITEM.getString())
 					.name(Settings.GUI_SELL_AUCTION_ITEM_ITEMS_TIME_NAME.getString())
 					.lore(this.player, Replacer.replaceVariables(Settings.GUI_SELL_AUCTION_ITEM_ITEMS_TIME_LORE.getStringList(),
@@ -181,7 +181,7 @@ public final class GUISellAuction extends AuctionBaseGUI {
 
 		if (this.allowBuyNow)
 			if (Settings.ALLOW_USAGE_OF_BUY_NOW_SYSTEM.getBoolean())
-				setButton(3, 4, QuickItem
+				setButton(3, 4, ComponentItem
 						.of(Settings.GUI_SELL_AUCTION_ITEM_ITEMS_BUYOUT_PRICE_ITEM.getString())
 						.name(Settings.GUI_SELL_AUCTION_ITEM_ITEMS_BUYOUT_PRICE_NAME.getString())
 						.lore(this.player, Replacer.replaceVariables(Settings.GUI_SELL_AUCTION_ITEM_ITEMS_BUYOUT_PRICE_LORE.getStringList(), "listing_bin_price", AuctionHouse.getAPI().getFinalizedCurrencyNumber(binPrice, this.currency, this.currencyItem)))
@@ -232,7 +232,7 @@ public final class GUISellAuction extends AuctionBaseGUI {
 					};
 				});
 
-		setButton(3, 3, QuickItem
+		setButton(3, 3, ComponentItem
 				.of(Settings.GUI_SELL_AUCTION_ITEM_ITEMS_STARTING_PRICE_ITEM.getString())
 				.name(Settings.GUI_SELL_AUCTION_ITEM_ITEMS_STARTING_PRICE_NAME.getString())
 				.lore(this.player, Replacer.replaceVariables(Settings.GUI_SELL_AUCTION_ITEM_ITEMS_STARTING_PRICE_LORE.getStringList(), "listing_start_price", AuctionHouse.getAPI().getFinalizedCurrencyNumber(startingBid, this.currency, this.currencyItem)))
@@ -292,7 +292,7 @@ public final class GUISellAuction extends AuctionBaseGUI {
 		});
 
 		if (!Settings.FORCE_CUSTOM_BID_AMOUNT.getBoolean()) {
-			setButton(3, 5, QuickItem
+			setButton(3, 5, ComponentItem
 					.of(Settings.GUI_SELL_AUCTION_ITEM_ITEMS_INCREMENT_PRICE_ITEM.getString())
 					.name(Settings.GUI_SELL_AUCTION_ITEM_ITEMS_INCREMENT_PRICE_NAME.getString())
 					.lore(this.player, Replacer.replaceVariables(Settings.GUI_SELL_AUCTION_ITEM_ITEMS_INCREMENT_PRICE_LORE.getStringList(), "listing_increment_price", AuctionHouse.getAPI().getFinalizedCurrencyNumber(bidIncrement, this.currency, this.currencyItem)))
@@ -347,7 +347,7 @@ public final class GUISellAuction extends AuctionBaseGUI {
 		drawAuctionItem();
 		drawBuyoutToggle();
 
-		setButton(getRows() - 1, 4, QuickItem
+		setButton(getRows() - 1, 4, ComponentItem
 				.of(Settings.GUI_SELL_AUCTION_ITEM_ITEMS_CONTINUE_ITEM.getString())
 				.name(Settings.GUI_SELL_AUCTION_ITEM_ITEMS_CONTINUE_NAME.getString())
 				.lore(this.player, Settings.GUI_SELL_AUCTION_ITEM_ITEMS_CONTINUE_LORE.getStringList())
@@ -382,7 +382,7 @@ public final class GUISellAuction extends AuctionBaseGUI {
 
 			final String fee = AuctionHouse.getAPI().getFinalizedCurrencyNumber(AuctionAPI.getInstance().calculateListingFee(this.allowBuyNow ? this.binPrice : this.startingBid), this.currency, this.currencyItem);
 
-			setItem(getRows() - 1, 2, QuickItem
+			setItem(getRows() - 1, 2, ComponentItem
 					.of(Settings.GUI_SELL_AUCTION_ITEM_ITEMS_FEE_ITEM.getString())
 					.name(Settings.GUI_SELL_AUCTION_ITEM_ITEMS_FEE_NAME.getString())
 					.lore(Replacer.replaceVariables(Settings.GUI_SELL_AUCTION_ITEM_ITEMS_FEE_LORE.getStringList(),
@@ -396,7 +396,7 @@ public final class GUISellAuction extends AuctionBaseGUI {
 
 	private void drawBuyoutToggle() {
 		if (Settings.ALLOW_USAGE_OF_BUY_NOW_SYSTEM.getBoolean()) {
-			setButton(3, 7, QuickItem
+			setButton(3, 7, ComponentItem
 					.of(this.allowBuyNow ? Settings.GUI_SELL_AUCTION_ITEM_ITEMS_BUYOUT_ENABLED_ITEM.getString() : Settings.GUI_SELL_AUCTION_ITEM_ITEMS_BUYOUT_DISABLED_ITEM.getString())
 					.name(this.allowBuyNow ? Settings.GUI_SELL_AUCTION_ITEM_ITEMS_BUYOUT_ENABLED_NAME.getString() : Settings.GUI_SELL_AUCTION_ITEM_ITEMS_BUYOUT_DISABLED_NAME.getString())
 					.lore(this.player, this.allowBuyNow ? Settings.GUI_SELL_AUCTION_ITEM_ITEMS_BUYOUT_ENABLED_LORE.getStringList() : Settings.GUI_SELL_AUCTION_ITEM_ITEMS_BUYOUT_DISABLED_LORE.getStringList())

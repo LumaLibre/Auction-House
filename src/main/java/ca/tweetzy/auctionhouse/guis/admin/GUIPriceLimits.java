@@ -23,10 +23,10 @@ import ca.tweetzy.auctionhouse.api.AuctionAPI;
 import ca.tweetzy.auctionhouse.api.auction.ListingPriceLimit;
 import ca.tweetzy.auctionhouse.api.sync.SynchronizeResult;
 import ca.tweetzy.auctionhouse.guis.AuctionPagedGUI;
+import ca.tweetzy.auctionhouse.helpers.ComponentItem;
 import ca.tweetzy.auctionhouse.settings.Settings;
 import ca.tweetzy.flight.gui.events.GuiClickEvent;
 import ca.tweetzy.flight.utils.MathUtil;
-import ca.tweetzy.flight.utils.QuickItem;
 import ca.tweetzy.flight.utils.Replacer;
 import ca.tweetzy.flight.utils.input.TitleInput;
 import org.bukkit.ChatColor;
@@ -59,7 +59,7 @@ public final class GUIPriceLimits extends AuctionPagedGUI<ListingPriceLimit> {
 		final List<String> lore = AuctionAPI.getInstance().getItemLore(listingPriceLimit.getItem().clone());
 		lore.addAll(Settings.GUI_PRICE_LIMITS_LORE.getStringList());
 
-		return QuickItem
+		return ComponentItem
 				.of(listingPriceLimit.getItem().clone())
 				.name(AuctionAPI.getInstance().getItemName(listingPriceLimit.getItem()))
 				.lore(this.player, Replacer.replaceVariables(lore,

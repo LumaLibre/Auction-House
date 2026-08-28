@@ -22,8 +22,8 @@ import ca.tweetzy.auctionhouse.auction.AuctionPlayer;
 import ca.tweetzy.auctionhouse.auction.ListingType;
 import ca.tweetzy.auctionhouse.guis.AuctionBaseGUI;
 import ca.tweetzy.auctionhouse.guis.core.GUIAuctionHouse;
+import ca.tweetzy.auctionhouse.helpers.ComponentItem;
 import ca.tweetzy.auctionhouse.settings.Settings;
-import ca.tweetzy.flight.utils.QuickItem;
 import lombok.NonNull;
 
 import java.util.function.Consumer;
@@ -37,7 +37,7 @@ public final class GUISellListingType extends AuctionBaseGUI {
 		super(null, auctionPlayer.getPlayer(), Settings.GUI_SELL_LISTING_TYPE_TITLE.getString(), 3);
 		this.auctionPlayer = auctionPlayer;
 		this.listingType = listingType;
-		setDefaultItem(QuickItem.bg(QuickItem.of(Settings.GUI_SELL_LISTING_TYPE_BG_ITEM.getString()).make()));
+		setDefaultItem(ComponentItem.bg(ComponentItem.of(Settings.GUI_SELL_LISTING_TYPE_BG_ITEM.getString()).make()));
 		draw();
 	}
 
@@ -54,7 +54,7 @@ public final class GUISellListingType extends AuctionBaseGUI {
 			drawBinButton(2);
 		}
 
-		setButton(getRows() - 1, 0, QuickItem
+		setButton(getRows() - 1, 0, ComponentItem
 				.of(Settings.GUI_SELL_LISTING_TYPE_ITEMS_RETURN_ITEM.getString())
 				.name(Settings.GUI_SELL_LISTING_TYPE_ITEMS_RETURN_NAME.getString())
 				.lore(this.player, Settings.GUI_SELL_LISTING_TYPE_ITEMS_RETURN_LORE.getStringList())
@@ -62,7 +62,7 @@ public final class GUISellListingType extends AuctionBaseGUI {
 	}
 
 	private void drawAuctionButton(int col) {
-		setButton(1, col, QuickItem
+		setButton(1, col, ComponentItem
 				.of(Settings.GUI_SELL_LISTING_TYPE_ITEMS_AUCTION_ITEM.getString())
 				.name(Settings.GUI_SELL_LISTING_TYPE_ITEMS_AUCTION_NAME.getString())
 				.lore(this.player, Settings.GUI_SELL_LISTING_TYPE_ITEMS_AUCTION_LORE.getStringList())
@@ -74,7 +74,7 @@ public final class GUISellListingType extends AuctionBaseGUI {
 	}
 
 	private void drawBinButton(int col) {
-		setButton(1, col, QuickItem
+		setButton(1, col, ComponentItem
 				.of(Settings.GUI_SELL_LISTING_TYPE_ITEMS_BIN_ITEM.getString())
 				.name(Settings.GUI_SELL_LISTING_TYPE_ITEMS_BIN_NAME.getString())
 				.lore(this.player, Settings.GUI_SELL_LISTING_TYPE_ITEMS_BIN_LORE.getStringList())

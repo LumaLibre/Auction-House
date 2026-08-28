@@ -2,11 +2,11 @@ package ca.tweetzy.auctionhouse.guis.settings;
 
 import ca.tweetzy.auctionhouse.AuctionHouse;
 import ca.tweetzy.auctionhouse.guis.AuctionPagedGUI;
+import ca.tweetzy.auctionhouse.helpers.ComponentItem;
 import ca.tweetzy.core.configuration.Config;
 import ca.tweetzy.flight.comp.enums.CompMaterial;
 import ca.tweetzy.flight.gui.events.GuiClickEvent;
 import ca.tweetzy.flight.utils.Pair;
-import ca.tweetzy.flight.utils.QuickItem;
 import org.bukkit.configuration.MemoryConfiguration;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
@@ -36,7 +36,7 @@ public final class PluginConfigGUI extends AuctionPagedGUI<Pair<String, MemoryCo
 
 	@Override
 	protected ItemStack makeDisplayItem(Pair<String, MemoryConfiguration> config) {
-		return QuickItem.of(CompMaterial.PAPER).name("&e" + config.getFirst()).lore("&cThe in-game editor is currently disabled", "&cit will be fixed in the next update please", "&cuse the config file in the mean time", "&4Sorry for the inconvenience").make();
+		return ComponentItem.of(CompMaterial.PAPER).name("&e" + config.getFirst()).lore("&cThe in-game editor is currently disabled", "&cit will be fixed in the next update please", "&cuse the config file in the mean time", "&4Sorry for the inconvenience").make();
 	}
 
 	@Override

@@ -24,10 +24,10 @@ import ca.tweetzy.auctionhouse.auction.AuctionedItem;
 import ca.tweetzy.auctionhouse.auction.enums.AuctionStackType;
 import ca.tweetzy.auctionhouse.guis.AuctionBaseGUI;
 import ca.tweetzy.auctionhouse.helpers.BundleUtil;
+import ca.tweetzy.auctionhouse.helpers.ComponentItem;
 import ca.tweetzy.auctionhouse.settings.Settings;
 import ca.tweetzy.core.utils.PlayerUtils;
 import ca.tweetzy.flight.comp.enums.CompMaterial;
-import ca.tweetzy.flight.utils.QuickItem;
 import org.bukkit.entity.Player;
 import org.bukkit.metadata.FixedMetadataValue;
 
@@ -91,7 +91,7 @@ public final class GUIListingConfirm extends AuctionBaseGUI {
 
 
 	private void drawNo(int slot) {
-		setButton(slot, QuickItem
+		setButton(slot, ComponentItem
 				.of(Settings.GUI_CONFIRM_LISTING_NO_ITEM.getString())
 				.name(Settings.GUI_CONFIRM_LISTING_NO_NAME.getString())
 				.lore(this.player, Settings.GUI_CONFIRM_LISTING_NO_LORE.getStringList())
@@ -108,7 +108,7 @@ public final class GUIListingConfirm extends AuctionBaseGUI {
 	}
 
 	private void drawYes(int slot) {
-		setButton(slot, QuickItem
+		setButton(slot, ComponentItem
 				.of(Settings.GUI_CONFIRM_LISTING_YES_ITEM.getString())
 				.name(Settings.GUI_CONFIRM_LISTING_YES_NAME.getString())
 				.lore(this.player, Settings.GUI_CONFIRM_LISTING_YES_LORE.getStringList())

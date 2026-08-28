@@ -22,7 +22,7 @@ import ca.tweetzy.auctionhouse.api.AuctionAPI;
 import io.lumine.mythic.lib.api.item.NBTItem;
 import lombok.NonNull;
 import lombok.experimental.UtilityClass;
-import org.apache.commons.lang.WordUtils;
+import org.apache.commons.lang3.text.WordUtils;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
 import org.bukkit.inventory.ItemStack;

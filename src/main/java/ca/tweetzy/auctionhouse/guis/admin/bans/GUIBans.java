@@ -5,9 +5,9 @@ import ca.tweetzy.auctionhouse.api.AuctionAPI;
 import ca.tweetzy.auctionhouse.api.ban.Ban;
 import ca.tweetzy.auctionhouse.api.sync.SynchronizeResult;
 import ca.tweetzy.auctionhouse.guis.AuctionPagedGUI;
+import ca.tweetzy.auctionhouse.helpers.ComponentItem;
 import ca.tweetzy.auctionhouse.settings.Settings;
 import ca.tweetzy.flight.gui.events.GuiClickEvent;
-import ca.tweetzy.flight.utils.QuickItem;
 import ca.tweetzy.flight.utils.Replacer;
 import lombok.NonNull;
 import org.bukkit.Bukkit;
@@ -20,14 +20,14 @@ public final class GUIBans extends AuctionPagedGUI<Ban> {
 
 	public GUIBans(@NonNull Player player) {
 		super(null, player, Settings.GUI_BANS_TITLE.getString(), 6, new ArrayList<>(AuctionHouse.getBanManager().getManagerContent().values()));
-		setDefaultItem(QuickItem.bg(QuickItem.of(Settings.GUI_BANS_BG_ITEM.getString()).make()));
+		setDefaultItem(ComponentItem.bg(ComponentItem.of(Settings.GUI_BANS_BG_ITEM.getString()).make()));
 		draw();
 	}
 
 	@Override
 	protected ItemStack makeDisplayItem(Ban ban) {
 
-		return QuickItem
+		return ComponentItem
 				.of(Bukkit.getOfflinePlayer(ban.getId()))
 				.name(Settings.GUI_BANS_ITEMS_BAN_NAME.getString().replace("%player_name%", ban.locatePlayer().getName()))
 				.lore(this.player, Replacer.replaceVariables(Settings.GUI_BANS_ITEMS_BAN_LORE.getStringList(),
