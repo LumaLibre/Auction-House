@@ -148,7 +148,7 @@ dependencies {
 }
 
 group = "ca.tweetzy.auctionhouse"
-version = "2.162.0"
+version = "2.164.0"
 description = "AuctionHouse"
 java.sourceCompatibility = JavaVersion.VERSION_25
 
