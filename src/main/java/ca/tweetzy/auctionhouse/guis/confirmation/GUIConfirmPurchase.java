@@ -34,7 +34,6 @@ import ca.tweetzy.auctionhouse.guis.core.GUIAuctionHouse;
 import ca.tweetzy.auctionhouse.guis.core.GUIContainerInspect;
 import ca.tweetzy.auctionhouse.helpers.ComponentItem;
 import ca.tweetzy.auctionhouse.impl.CompletedRequest;
-import ca.tweetzy.auctionhouse.managers.AuctionItemManager;
 import ca.tweetzy.auctionhouse.managers.SoundManager;
 import ca.tweetzy.auctionhouse.settings.Settings;
 import ca.tweetzy.core.utils.PlayerUtils;
@@ -50,7 +49,9 @@ import org.bukkit.inventory.meta.BlockStateMeta;
 
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Set;
 import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
 
 /**
  * The current file has been created by Kiran Hart
@@ -59,6 +60,8 @@ import java.util.UUID;
  * Usage of any code found within this class is prohibited unless given explicit permission otherwise
  */
 public class GUIConfirmPurchase extends AuctionBaseGUI {
+
+	private static final Set<UUID> REQUESTS_BEING_FULFILLED = ConcurrentHashMap.newKeySet();
 
 	final AuctionPlayer auctionPlayer;
 	final AuctionedItem auctionItem;
@@ -112,6 +115,22 @@ public class GUIConfirmPurchase extends AuctionBaseGUI {
 	 * @return true if the purchase was successful, false otherwise
 	 */
 	public static boolean processPurchase(Player player, AuctionPlayer auctionPlayer, AuctionedItem auctionItem, boolean buyingSpecificQuantity, int purchaseQuantity, double pricePerItem) {
+		if (!auctionItem.isRequest())
+			return processPurchaseUnclaimed(player, auctionPlayer, auctionItem, buyingSpecificQuantity, purchaseQuantity, pricePerItem);
+
+		if (!REQUESTS_BEING_FULFILLED.add(auctionItem.getId())) {
+			AuctionHouse.getInstance().getLocale().getMessage("auction.itemnotavailable").sendPrefixedMessage(player);
+			return false;
+		}
+
+		try {
+			return processPurchaseUnclaimed(player, auctionPlayer, auctionItem, buyingSpecificQuantity, purchaseQuantity, pricePerItem);
+		} finally {
+			REQUESTS_BEING_FULFILLED.remove(auctionItem.getId());
+		}
+	}
+
+	private static boolean processPurchaseUnclaimed(Player player, AuctionPlayer auctionPlayer, AuctionedItem auctionItem, boolean buyingSpecificQuantity, int purchaseQuantity, double pricePerItem) {
 		try {
 			// if the item is in the garbage then just don't continue
 			if (AuctionHouse.getAuctionItemManager().getGarbageBin().containsKey(auctionItem.getId()))
@@ -180,7 +199,7 @@ public class GUIConfirmPurchase extends AuctionBaseGUI {
 //						false, true, System.currentTimeMillis()
 //				);
 
-				auctionItem.setRequestAmount(itemCount); // TODO REVERT TO amountNeeded
+				auctionItem.setRequestAmount(amountNeeded);
 				auctionItem.setRequest(true);
 				auctionItem.setCreatedAt(System.currentTimeMillis());
 
