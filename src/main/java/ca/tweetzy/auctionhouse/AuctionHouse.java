@@ -280,6 +280,7 @@ public class AuctionHouse extends FlightPlugin {
 				new CommandSearch(),
 				new CommandSettings(),
 				new CommandToggleListInfo(),
+				new CommandToggleGlobalListInfo(),
 				new CommandMigrate(),
 				new CommandReload(),
 				new CommandInfo(),
